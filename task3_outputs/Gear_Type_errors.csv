@@ -1,0 +1,107 @@
+Year,Engine_Size,Mileage,Make,Type,Origin,Color,Options,Fuel_Type,Region,Actual,Predicted
+2016,2.5,89000,Nissan,Bus Urvan,Saudi,White,Standard,Gas,Dammam,Automatic,Manual
+2019,2.7,32595,Toyota,Hilux,Gulf Arabic,White,Full,Gas,Riyadh,Automatic,Manual
+2006,1.0,350,Lexus,LS,Saudi,Silver,Full,Gas,Riyadh,Manual,Automatic
+2014,2.5,180000,Geely,EC8,Saudi,Silver,Semi Full,Gas,Dammam,Manual,Automatic
+2003,,360000,Toyota,Land Cruiser,Saudi,White,,Gas,Dammam,Automatic,Manual
+2019,4.5,62000,Nissan,VTC,Saudi,White,Full,Gas,Dammam,Automatic,Manual
+2009,,218000,Other,Other,Saudi,Black,Full,Gas,Riyadh,Automatic,Manual
+2015,5.0,119000,Ford,Mustang,Other,Black,Standard,Gas,Dammam,Manual,Automatic
+2020,2.7,5236,Toyota,Hilux,Saudi,White,Full,Gas,Jeddah,Automatic,Manual
+2007,,200000,Nissan,Pathfinder,Saudi,White,Full,Gas,Riyadh,Automatic,Manual
+2011,,240000,Kia,Rio,Other,White,Semi Full,Gas,Jeddah,Manual,Automatic
+2012,4.2,217912,Chevrolet,Spark,Other,White,Semi Full,Gas,Dammam,Manual,Automatic
+2014,1.5,150000,Renault,Fluence,Saudi,White,Standard,Gas,Riyadh,Automatic,Manual
+2005,4.0,100,Honda,Other,Saudi,Red,Semi Full,Gas,Riyadh,Manual,Automatic
+2012,,20000,Toyota,Camry,Saudi,White,Standard,Gas,Tabouk,Automatic,Manual
+2008,4.0,240000,Nissan,Armada,Saudi,White,Semi Full,Gas,Al-Ahsa,Automatic,Manual
+2007,,500000,Toyota,Tundra,Other,Silver,Full,Gas,Dammam,Automatic,Manual
+1961,,100000,Buick,Riviera,Other,Bronze,Standard,Gas,Dammam,Automatic,Manual
+2014,,165000,JAC,J5,Saudi,Blue,Semi Full,Gas,Jeddah,Manual,Automatic
+2003,1.0,479364,Toyota,Land Cruiser,Gulf Arabic,Another Color,Semi Full,Gas,Riyadh,Automatic,Manual
+2009,,20000000,Chevrolet,Optra,Other,Another Color,Semi Full,Gas,Riyadh,Manual,Automatic
+2010,2.4,298000,Toyota,Camry,Saudi,Silver,Full,Gas,Riyadh,Automatic,Manual
+2016,2.7,188,Toyota,Hilux,Gulf Arabic,White,Semi Full,Gas,Dammam,Automatic,Manual
+2003,4.5,335000,Toyota,Land Cruiser,Saudi,Black,Semi Full,Gas,Dammam,Automatic,Manual
+2014,1.6,46000,Hyundai,Elantra,Gulf Arabic,White,Standard,Gas,Aseer,Manual,Automatic
+2011,,182000,Nissan,Sunny,Saudi,White,Standard,Gas,Jubail,Automatic,Manual
+1977,1.5,4358765,GMC,C5700,Saudi,Red,Standard,Gas,Hafar Al-Batin,Manual,Automatic
+1964,1.2,100000,Chevrolet,Impala,Other,Green,Full,Gas,Al-Ahsa,Automatic,Manual
+2006,1.6,305000,Honda,Civic,Other,White,Semi Full,Gas,Jeddah,Automatic,Manual
+2014,,159,Peugeot,301,Saudi,Another Color,Standard,Gas,Tabouk,Automatic,Manual
+2014,2.5,167,Nissan,Navara,Gulf Arabic,White,Full,Gas,Aseer,Automatic,Manual
+2014,2.5,220000,Hyundai,H1,Other,White,Standard,Diesel,Jazan,Automatic,Manual
+2015,1.6,280,Toyota,Corolla,Saudi,White,Standard,Gas,Besha,Manual,Automatic
+2007,,450000,Nissan,Armada,Saudi,Grey,Standard,Gas,Riyadh,Automatic,Manual
+1978,,240000,Pontiac,Bonneville,,White,,Gas,Qurayyat,Automatic,Manual
+2015,4.0,70346,Toyota,Furniture,Saudi,Grey,Semi Full,Gas,Riyadh,Manual,Automatic
+2012,4.8,304,Ford,Expedition,Saudi,Black,Full,Gas,Al-Ahsa,Manual,Automatic
+2003,,560000,Toyota,Land Cruiser,Saudi,White,Full,Gas,Al-Ahsa,Automatic,Manual
+2001,9.0,150000,Toyota,Camry,Saudi,White,Semi Full,Gas,Taef,Automatic,Manual
+2016,2.7,2500,Toyota,Hilux,Saudi,White,Full,Gas,Dammam,Automatic,Manual
+2016,,42000,MINI,Copper,Gulf Arabic,Black,Full,Gas,Riyadh,Automatic,Manual
+2016,,95000,Toyota,Land Cruiser,Gulf Arabic,White,Full,Gas,Hail,Manual,Automatic
+2009,2.4,520000,Toyota,Camry,Saudi,White,Full,Gas,Makkah,Automatic,Manual
+2011,2.4,400000,Toyota,Rav4,Saudi,White,Semi Full,Gas,Jeddah,Automatic,Manual
+2001,,390000,Toyota,Land Cruiser,Gulf Arabic,Black,Semi Full,Gas,Dammam,Automatic,Manual
+2019,,72000,Kia,Cadenza,Gulf Arabic,White,Semi Full,Gas,Riyadh,Manual,Automatic
+1998,,100,Jeep,Grand Cherokee,Saudi,Another Color,Standard,Gas,Riyadh,Automatic,Manual
+2017,1.2,1500,Victory Auto,Van R,Saudi,Golden,Full,Gas,Hafar Al-Batin,Manual,Automatic
+1997,,219000,Chevrolet,Silverado,Saudi,Red,Full,Gas,Riyadh,Manual,Automatic
+2009,1.6,222835,Mitsubishi,Lancer,Other,Grey,Standard,Gas,Riyadh,Automatic,Manual
+2013,,782000,Mercedes,Actros,Gulf Arabic,Silver,Full,Diesel,Riyadh,Automatic,Manual
+2006,,350000,Toyota,Land Cruiser,Gulf Arabic,Golden,Full,Gas,Riyadh,Automatic,Manual
+2000,3.0,169,Toyota,Camry,Other,Another Color,Full,Gas,Jeddah,Automatic,Manual
+2010,2.5,240000,Toyota,Camry,Saudi,Grey,Semi Full,Gas,Dammam,Automatic,Manual
+2007,,111,Nissan,Pathfinder,Saudi,Grey,Standard,Gas,Riyadh,Automatic,Manual
+1999,4.5,297000,Nissan,VTC,Saudi,Green,Full,Gas,Al-Namas,Automatic,Manual
+2006,4.0,317109,Nissan,VTC,Saudi,Brown,Standard,Gas,Riyadh,Automatic,Manual
+2016,,208,Toyota,Hilux,Other,White,Full,Gas,Hail,Automatic,Manual
+1997,,200000,Nissan,Patrol,Saudi,Silver,Full,Gas,Qassim,Automatic,Manual
+2012,2.5,234000,Toyota,Rav4,Saudi,White,Standard,Gas,Dammam,Automatic,Manual
+2013,1.6,300000,Kia,Rio,Saudi,Navy,Standard,Gas,Jubail,Automatic,Manual
+2019,2.7,80000,Toyota,Hilux,Saudi,Another Color,Full,Gas,Riyadh,Automatic,Manual
+2013,1.3,41000,MG,3,Saudi,White,Standard,Gas,Riyadh,Manual,Automatic
+2007,,420,Toyota,Camry,Saudi,White,Full,Gas,Al-Medina,Automatic,Manual
+2007,,81000,Hyundai,H1,Other,Green,Full,Gas,Riyadh,Manual,Automatic
+2016,2.0,110000,MINI,Copper,Gulf Arabic,Grey,Full,Gas,Dammam,Automatic,Manual
+2013,,250000,Toyota,Corolla,Saudi,Black,Semi Full,Gas,Jazan,Manual,Automatic
+2011,,216000,Chevrolet,Optra,Saudi,White,Standard,Gas,Riyadh,Automatic,Manual
+2015,2.7,452000,Toyota,Innova,Saudi,White,Standard,Gas,Riyadh,Automatic,Manual
+2009,2.0,370000,Chevrolet,Abeka,Saudi,White,Semi Full,Gas,Jeddah,Automatic,Manual
+2015,1.3,152000,Toyota,Yaris,Saudi,White,Standard,Gas,Jazan,Manual,Automatic
+2006,1.6,241000,Chevrolet,Optra,Saudi,Red,Standard,Gas,Al-Medina,Automatic,Manual
+2011,2.4,85000,Toyota,Camry,Saudi,Silver,Semi Full,Gas,Aseer,Manual,Automatic
+2014,2.0,163000,Hyundai,Elantra,Saudi,White,Standard,Gas,Taef,Automatic,Manual
+2007,2.7,199800,Toyota,Innova,Saudi,Silver,Semi Full,Gas,Jeddah,Automatic,Manual
+2008,1.7,345500,Toyota,Yaris,Saudi,Silver,Standard,Gas,Riyadh,Automatic,Manual
+2002,4.6,4000,Toyota,Land Cruiser,Saudi,White,Full,Gas,Jazan,Automatic,Manual
+2015,1.6,264000,Toyota,FJ,Saudi,White,Standard,Gas,Dammam,Automatic,Manual
+2021,2.4,4000,Toyota,Hilux,Saudi,White,Full,Diesel,Riyadh,Automatic,Manual
+1983,,500000,Mercedes,E,Saudi,White,Full,Gas,Riyadh,Automatic,Manual
+2015,1.6,132000,Renault,Fluence,Saudi,White,Semi Full,Gas,Riyadh,Automatic,Manual
+2014,,130000,Mercedes,GL,Saudi,Black,Full,Gas,Riyadh,Manual,Automatic
+2016,5.0,50000,Ford,Mustang,Gulf Arabic,Yellow,Full,Gas,Dammam,Manual,Automatic
+2003,,520000,Toyota,Land Cruiser,Saudi,Silver,Semi Full,Gas,Hail,Automatic,Manual
+2013,,180000,Fiat,Other,Other,White,Standard,Gas,Jeddah,Automatic,Manual
+2016,2.0,172000,Mazda,6,Other,Black,Semi Full,Gas,Al-Ahsa,Manual,Automatic
+2012,4.0,199000,Toyota,Prado,Saudi,White,Full,Gas,Al-Baha,Manual,Automatic
+2013,6.0,200000,Chevrolet,Malibu,Gulf Arabic,Grey,Semi Full,Gas,Jeddah,Manual,Automatic
+2017,,102000,Toyota,Hilux,Saudi,White,Full,Gas,Al-Ahsa,Automatic,Manual
+2014,2.7,380,Toyota,Other,Saudi,White,Semi Full,Gas,Tabouk,Automatic,Manual
+1994,,3700562,GMC,Suburban,Other,Brown,Standard,Gas,Aseer,Automatic,Manual
+2016,3.0,88000,Chevrolet,Impala,Gulf Arabic,Black,Standard,Diesel,Qassim,Manual,Automatic
+2010,,342000,Toyota,Aurion,Saudi,White,Standard,Gas,Jubail,Automatic,Manual
+2014,9.0,300,Mercedes,Actros,Other,Blue,Full,Diesel,Jazan,Automatic,Manual
+2017,2.4,100000,Hyundai,H1,Saudi,White,Standard,Gas,Dammam,Manual,Automatic
+2014,,208,Toyota,FJ,Gulf Arabic,White,Full,Gas,Al-Baha,Manual,Automatic
+2015,,199,Toyota,Land Cruiser,Saudi,White,Semi Full,Gas,Al-Medina,Manual,Automatic
+2016,,90000,Toyota,Hilux,Saudi,White,Full,Gas,Al-Ahsa,Automatic,Manual
+2013,1.6,233000,Toyota,Corolla,Saudi,White,Standard,Gas,Jubail,Automatic,Manual
+2008,,300000,Chevrolet,Caprice Classic,Saudi,White,Standard,Gas,Jeddah,Automatic,Manual
+2008,4.8,610000,Nissan,Patrol,Saudi,Silver,Semi Full,Gas,Riyadh,Manual,Automatic
+2009,1.6,300000,Toyota,Camry,Saudi,White,Standard,Gas,Abha,Automatic,Manual
+2020,3.0,2700,Isuzu,D-MAX,Saudi,White,Full,Diesel,Aseer,Automatic,Manual
+2010,3.8,188,Jeep,Wrangler,Other,Black,Full,Gas,Riyadh,Manual,Automatic
+2021,1.0,4000,Toyota,Hilux,Saudi,White,Standard,Gas,Riyadh,Automatic,Manual
+2012,,2755,Toyota,Corolla,Other,Blue,Standard,Gas,Makkah,Automatic,Manual

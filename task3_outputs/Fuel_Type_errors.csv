@@ -1,0 +1,43 @@
+Year,Engine_Size,Mileage,Make,Type,Origin,Color,Options,Gear_Type,Region,Actual,Predicted
+2020,2.8,31000,Toyota,Hilux,Saudi,White,Full,Manual,Qurayyat,Diesel,Gas
+2019,2.7,32595,Toyota,Hilux,Gulf Arabic,White,Full,Automatic,Riyadh,Gas,Diesel
+2021,,5700,Land Rover,Range Rover,Gulf Arabic,White,Full,Automatic,Riyadh,Gas,Diesel
+2007,3.5,125,Other,Other,Saudi,Red,Standard,Manual,Qassim,Gas,Diesel
+2007,,450,Mitsubishi,L300,Other,White,Standard,Manual,Riyadh,Gas,Diesel
+2019,2.4,127974,Hyundai,Sonata,Saudi,Black,Standard,Automatic,Riyadh,Gas,Diesel
+2011,,240000,Kia,Rio,Other,White,Semi Full,Manual,Jeddah,Gas,Diesel
+2016,,106,Hyundai,H1,Other,Another Color,Standard,Automatic,Qassim,Diesel,Gas
+2018,4.0,131000,Toyota,Prado,Saudi,White,Semi Full,Automatic,Qassim,Gas,Diesel
+2006,2.7,550000,Toyota,Innova,Saudi,White,Standard,Manual,Riyadh,Gas,Diesel
+2017,,181,Toyota,Coaster,Saudi,White,Semi Full,Manual,Dammam,Gas,Diesel
+2011,,238000,Toyota,Coaster,Saudi,White,Standard,Manual,Jubail,Diesel,Gas
+2016,4.7,95061,Mercedes,S,Other,White,Full,Automatic,Riyadh,Gas,Hybrid
+2021,2.2,9000,Ford,Ranger,Saudi,Navy,Standard,Manual,Abha,Diesel,Gas
+2019,2.0,62000,HAVAL,H6,Other,White,Full,Automatic,Riyadh,Gas,Diesel
+2014,2.5,220000,Hyundai,H1,Other,White,Standard,Automatic,Jazan,Diesel,Gas
+2015,,186000,Toyota,Land Cruiser 70,Saudi,White,Full,Manual,Riyadh,Diesel,Gas
+1977,,10000,Mercedes,ALB,Other,Blue,Standard,Manual,Sabya,Diesel,Gas
+2015,,185000,Nissan,Navara,Saudi,White,Standard,Manual,Riyadh,Diesel,Gas
+1998,,351544,Nissan,Datsun,,White,,,Aseer,Gas,Diesel
+2013,,782000,Mercedes,Actros,Gulf Arabic,Silver,Full,Automatic,Riyadh,Diesel,Gas
+2021,2.5,13000,Lexus,ES,Saudi,Another Color,Standard,Automatic,Riyadh,Hybrid,Gas
+2019,2.7,80000,Toyota,Hilux,Saudi,Another Color,Full,Automatic,Riyadh,Gas,Diesel
+2013,1.3,41000,MG,3,Saudi,White,Standard,Manual,Riyadh,Gas,Diesel
+2019,2.5,97000,Toyota,Camry,Saudi,White,Full,Automatic,Dammam,Hybrid,Gas
+2021,3.5,32031,Kia,Cadenza,Saudi,Black,Semi Full,Automatic,Riyadh,Gas,Diesel
+2020,2.4,34000,Toyota,Hilux,Saudi,White,Full,Manual,Aseer,Gas,Diesel
+2021,2.4,4000,Toyota,Hilux,Saudi,White,Full,Automatic,Riyadh,Diesel,Gas
+2019,1.1,166,Toyota,Furniture,Saudi,White,Full,Automatic,Riyadh,Gas,Diesel
+2017,3.3,88000,Kia,Cadenza,Saudi,Black,Full,Automatic,Riyadh,Gas,Diesel
+2019,2.3,52000,Ford,Mustang,Other,Red,Full,Automatic,Riyadh,Gas,Diesel
+2016,2.0,193000,Hyundai,Senta fe,Other,Another Color,Standard,Automatic,Dammam,Diesel,Gas
+2014,2.7,380,Toyota,Other,Saudi,White,Semi Full,Automatic,Tabouk,Gas,Diesel
+2016,3.0,88000,Chevrolet,Impala,Gulf Arabic,Black,Standard,Manual,Qassim,Diesel,Gas
+2014,9.0,300,Mercedes,Actros,Other,Blue,Full,Automatic,Jazan,Diesel,Gas
+2019,2.5,105285,Toyota,Camry,Saudi,Red,Standard,Automatic,Riyadh,Gas,Hybrid
+2020,3.6,27000,Lexus,LS,Saudi,White,Full,Automatic,Riyadh,Hybrid,Gas
+2020,4.0,7000,Toyota,Prado,Saudi,White,Semi Full,Automatic,Qassim,Gas,Diesel
+2018,2.4,117000,Hyundai,Sonata,Saudi,Black,Semi Full,Automatic,Riyadh,Gas,Diesel
+2006,1.0,139000,Suzuki,Vitara,Saudi,White,Standard,Manual,Qassim,Gas,Diesel
+2012,,136000,Toyota,Coaster,Saudi,White,Standard,Manual,Jubail,Gas,Diesel
+2006,,276000,Ford,Expedition,Saudi,White,,,Aseer,Gas,Diesel

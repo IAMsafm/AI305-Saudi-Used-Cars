@@ -1,0 +1,1390 @@
+1. DATA STRUCTURE: Each row represents one used-car advertisement.
+Shape: (8248, 15)
+                                                                                                                                                                   Link     Make    Type  Year Origin  Color   Options  Engine_Size Fuel_Type Gear_Type Condition  Mileage Region      Price  Negotiable
+                                       https://syarah.com/%D9%83%D8%B1%D8%A7%D9%8A%D8%B3%D9%84%D8%B1_C300_%D8%B3%D8%B9%D9%88%D8%AF%D9%8A_2018_%D9%81%D9%84/car-10447460 Chrysler    C300  2018  Saudi  Black      Full          5.7       Gas Automatic      Used   103000 Riyadh     114000       False
+https://syarah.com/%D9%86%D9%8A%D8%B3%D8%A7%D9%86_%D8%A8%D8%A7%D8%AA%D8%B1%D9%88%D9%84_%D8%B1%D8%A8%D8%B9_2016_%D8%B3%D8%B9%D9%88%D8%AF%D9%8A_%D9%81%D9%84/car-10447492   Nissan  Patrol  2016  Saudi  White      Full          4.8       Gas Automatic      Used     5448 Riyadh Negotiable        True
+                                     https://syarah.com/online/%D9%86%D9%8A%D8%B3%D8%A7%D9%86_%D8%B5%D9%86%D9%8A_SV_2019_%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%B1/car-73516   Nissan   Sunny  2019  Saudi Silver  Standard          1.5       Gas Automatic      Used    72418 Riyadh      27500       False
+             https://syarah.com/online/%D9%87%D9%88%D9%86%D8%AF%D8%A7%D9%8A_%D8%A7%D9%84%D9%86%D8%AA%D8%B1%D8%A7_GL_2019_%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%B1/car-73118  Hyundai Elantra  2019  Saudi   Grey  Standard          1.6       Gas Automatic      Used   114154 Riyadh      43000       False
+                        https://syarah.com/online/%D9%87%D9%88%D9%86%D8%AF%D8%A7%D9%8A_%D8%A7%D9%84%D9%86%D8%AA%D8%B1%D8%A7_GL_2019_%D9%86%D8%B5_%D9%81%D9%84/car-73130  Hyundai Elantra  2019  Saudi Silver Semi Full          2.0       Gas Automatic      Used    41912 Riyadh      59500       False
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 8248 entries, 0 to 8247
+Data columns (total 15 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   Link         8248 non-null   object 
+ 1   Make         8248 non-null   object 
+ 2   Type         8248 non-null   object 
+ 3   Year         8248 non-null   int64  
+ 4   Origin       8153 non-null   object 
+ 5   Color        8248 non-null   object 
+ 6   Options      8139 non-null   object 
+ 7   Engine_Size  5982 non-null   float64
+ 8   Fuel_Type    8248 non-null   object 
+ 9   Gear_Type    8174 non-null   object 
+ 10  Condition    8248 non-null   object 
+ 11  Mileage      8248 non-null   int64  
+ 12  Region       8248 non-null   object 
+ 13  Price        8248 non-null   object 
+ 14  Negotiable   8248 non-null   bool   
+dtypes: bool(1), float64(1), int64(2), object(11)
+memory usage: 910.3+ KB
+Link : Advertisement URL (identifier, not a predictive feature)
+Make : Car manufacturer
+Type : Car model
+Year : Manufacturing year
+Origin : Listed vehicle origin
+Color : Exterior color
+Options : Equipment level
+Engine_Size : Engine capacity in liters
+Fuel_Type : Fuel category
+Gear_Type : Transmission category
+Condition : Vehicle condition
+Mileage : Distance traveled in km
+Region : Advertisement region
+Price : Listed price in SAR or Negotiable
+Negotiable : Whether the price is negotiable
+
+2. DATA QUALITY
+Missing values:
+ Link              0
+Make              0
+Type              0
+Year              0
+Origin           95
+Color             0
+Options         109
+Engine_Size    2266
+Fuel_Type         0
+Gear_Type        74
+Condition         0
+Mileage           0
+Region            0
+Price             0
+Negotiable        0
+dtype: int64
+Missing percentages:
+ Link            0.00
+Make            0.00
+Type            0.00
+Year            0.00
+Origin          1.15
+Color           0.00
+Options         1.32
+Engine_Size    27.47
+Fuel_Type       0.00
+Gear_Type       0.90
+Condition       0.00
+Mileage         0.00
+Region          0.00
+Price           0.00
+Negotiable      0.00
+dtype: float64
+Exact duplicates: 20
+Duplicate links: 20
+Train/test shapes: (6582, 15) (1646, 15)
+Negotiable text: 2596
+Zero prices: 1
+Other nonnumeric prices: 0
+Negative prices: 0
+Negative mileage: 0
+Nonpositive engine size: 0
+Years outside 1886–2026: 0
+Mileage above 1 million (review, not automatic deletion): 45
+Price/negotiable disagreement: 0
+Numerical ranges:
+      Year  Engine_Size   Mileage  Price_num
+min  1936          1.0       100        0.0
+max  2022          9.0  20000000  1150000.0
+
+3. DESCRIPTIVE STATISTICS (training data)
+              count       mean        std  ...       50%       75%        max
+Year         6582.0    2014.03       5.92  ...    2016.0    2018.0     2022.0
+Engine_Size  4751.0       3.16       1.56  ...       2.7       4.0        9.0
+Mileage      6582.0  147160.56  269949.04  ...  102000.0  195000.0  9999999.0
+Price_num    4488.0   78113.79   74872.07  ...   58000.0   94000.0   850000.0
+
+[4 rows x 8 columns]
+           count unique           top  freq
+Make        6582     60        Toyota  1650
+Type        6582    409  Land Cruiser   291
+Origin      6500      3         Saudi  4852
+Color       6582     15         White  2847
+Options     6490      3          Full  2556
+Fuel_Type   6582      3           Gas  6417
+Gear_Type   6513      2     Automatic  5625
+Condition   6582      1          Used  6582
+Region      6582     27        Riyadh  2609
+Negotiable  6582      2         False  4488
+Year: mean=2014.03, median=2016.00, std=5.92. Mean/median differences can indicate skew; std describes spread.
+Engine_Size: mean=3.16, median=2.70, std=1.56. Mean/median differences can indicate skew; std describes spread.
+Mileage: mean=147160.56, median=102000.00, std=269949.04. Mean/median differences can indicate skew; std describes spread.
+Price_num: mean=78113.79, median=58000.00, std=74872.07. Mean/median differences can indicate skew; std describes spread.
+
+4. CATEGORICAL DISTRIBUTIONS
+
+Make:
+              count  percent
+Make                        
+Toyota         1650    25.07
+Hyundai         762    11.58
+Ford            611     9.28
+Chevrolet       530     8.05
+Nissan          446     6.78
+GMC             326     4.95
+Kia             294     4.47
+Mercedes        270     4.10
+Lexus           269     4.09
+Mazda           151     2.29
+Honda           150     2.28
+BMW             108     1.64
+Mitsubishi      107     1.63
+Dodge            97     1.47
+Land Rover       80     1.22
+Chrysler         62     0.94
+Jeep             62     0.94
+Audi             48     0.73
+Renault          46     0.70
+Changan          46     0.70
+Genesis          44     0.67
+Cadillac         43     0.65
+Isuzu            38     0.58
+Porsche          30     0.46
+MG               27     0.41
+Volkswagen       25     0.38
+Geely            24     0.36
+INFINITI         23     0.35
+Suzuki           23     0.35
+Lincoln          18     0.27
+Mercury          18     0.27
+Fiat             15     0.23
+Jaguar           14     0.21
+HAVAL            13     0.20
+MINI             13     0.20
+Other            12     0.18
+Daihatsu         11     0.17
+Peugeot          11     0.17
+Maserati          8     0.12
+GAC               7     0.11
+Bentley           7     0.11
+Hummer            6     0.09
+Great Wall        4     0.06
+BYD               4     0.06
+Aston Martin      4     0.06
+FAW               3     0.05
+Zhengzhou         2     0.03
+Foton             2     0.03
+Volvo             2     0.03
+Rolls-Royce       2     0.03
+Classic           2     0.03
+Tata              2     0.03
+Subaru            2     0.03
+Škoda             2     0.03
+SsangYong         1     0.02
+Chery             1     0.02
+Iveco             1     0.02
+MAN               1     0.02
+JAC               1     0.02
+Lifan             1     0.02
+Largest group: Toyota (25.1%).
+
+Type:
+                     count  percent
+Type                               
+Land Cruiser           291     4.42
+Camry                  267     4.06
+Hilux                  235     3.57
+Accent                 205     3.11
+Yukon                  181     2.75
+Tahoe                  181     2.75
+Taurus                 168     2.55
+Sonata                 166     2.52
+Elantra                160     2.43
+Corolla                134     2.04
+Expedition             120     1.82
+Furniture              106     1.61
+Suburban               104     1.58
+Accord                  98     1.49
+ES                      94     1.43
+S                       90     1.37
+Prado                   87     1.32
+Sunny                   85     1.29
+LX                      83     1.26
+Patrol                  83     1.26
+Land Cruiser Pickup     83     1.26
+Yaris                   81     1.23
+Range Rover             73     1.11
+Datsun                  72     1.09
+Innova                  72     1.09
+Pajero                  71     1.08
+Caprice                 70     1.06
+FJ                      69     1.05
+Sierra                  69     1.05
+Charger                 63     0.96
+Senta fe                58     0.88
+6                       57     0.87
+Avalon                  54     0.82
+Marquis                 54     0.82
+Victoria                53     0.81
+C                       53     0.81
+Explorer                52     0.79
+Optima                  51     0.77
+The 7                   50     0.76
+H1                      50     0.76
+CX9                     50     0.76
+Rio                     50     0.76
+Azera                   46     0.70
+E                       43     0.65
+Cerato                  42     0.64
+C300                    42     0.64
+Tucson                  41     0.62
+Impala                  41     0.62
+Other                   37     0.56
+Sportage                36     0.55
+Pathfinder              35     0.53
+Cadenza                 34     0.52
+Malibu                  33     0.50
+Edge                    32     0.49
+LS                      32     0.49
+Rav4                    31     0.47
+Altima                  30     0.46
+Hiace                   30     0.46
+Sentra                  29     0.44
+Carnival                29     0.44
+Land Cruiser 70         28     0.43
+Silverado               27     0.41
+D-MAX                   27     0.41
+X                       26     0.40
+Odyssey                 25     0.38
+Grand Cherokee          24     0.36
+Ciocca                  23     0.35
+G80                     23     0.35
+Mustang                 23     0.35
+3                       23     0.35
+Navara                  21     0.32
+RX                      21     0.32
+Durango                 20     0.30
+Fusion                  20     0.30
+Flex                    20     0.30
+F150                    19     0.29
+Wrangler                19     0.29
+Maxima                  19     0.29
+Escalade                19     0.29
+Traverse                19     0.29
+VTC                     18     0.27
+IS                      17     0.26
+Sorento                 17     0.26
+Acadia                  16     0.24
+A8                      15     0.23
+X-Trail                 14     0.21
+Dyna                    14     0.21
+Cruze                   14     0.21
+Cressida                14     0.21
+The 5                   14     0.21
+Camaro                  14     0.21
+Eado                    13     0.20
+Armada                  12     0.18
+GS                      12     0.18
+Aveo                    12     0.18
+Fluence                 12     0.18
+Civic                   11     0.17
+G                       11     0.17
+Ranger                  11     0.17
+Grand Marquis           11     0.17
+Seven                   11     0.17
+Cayenne                 10     0.15
+Previa                  10     0.15
+Attrage                 10     0.15
+Echo Sport              10     0.15
+QX                      10     0.15
+Blazer                  10     0.15
+500                     10     0.15
+Dokker                  10     0.15
+Copper                  10     0.15
+Cherokee                10     0.15
+CX3                     10     0.15
+Passat                  10     0.15
+A6                       9     0.14
+Optra                    9     0.14
+Challenger               9     0.14
+Duster                   9     0.14
+Kona                     9     0.14
+SEL                      9     0.14
+Terrain                  8     0.12
+CS75                     8     0.12
+300                      8     0.12
+CX5                      8     0.12
+Focus                    8     0.12
+L200                     7     0.11
+GLC                      7     0.11
+Coaster                  7     0.11
+ML                       7     0.11
+Avanza                   7     0.11
+A                        7     0.11
+Spark                    7     0.11
+Rush                     7     0.11
+Picanto                  7     0.11
+Delta                    7     0.11
+RX5                      7     0.11
+Panamera                 7     0.11
+CS95                     7     0.11
+Q                        6     0.09
+Creta                    6     0.09
+Vego                     6     0.09
+GL                       6     0.09
+Prestige                 6     0.09
+Symbol                   6     0.09
+H6                       6     0.09
+The 3                    6     0.09
+5                        6     0.09
+CLS                      6     0.09
+Aurion                   6     0.09
+CLA                      6     0.09
+Q5                       6     0.09
+Mohave                   6     0.09
+CT-S                     6     0.09
+S300                     6     0.09
+H3                       5     0.08
+Carenz                   5     0.08
+Pilot                    5     0.08
+MKX                      5     0.08
+APV                      5     0.08
+Lumina                   5     0.08
+NX                       5     0.08
+Envoy                    5     0.08
+Compass                  5     0.08
+Royal                    5     0.08
+EC7                      5     0.08
+Cores                    4     0.06
+H9                       4     0.06
+KICKS                    4     0.06
+X7                       4     0.06
+Kaptiva                  4     0.06
+Van                      4     0.06
+A3                       4     0.06
+Colorado                 4     0.06
+Platinum                 4     0.06
+Toyota 86                4     0.06
+Navigator                4     0.06
+Avalanche                4     0.06
+Cayenne S                4     0.06
+Emgrand                  4     0.06
+FX                       4     0.06
+BT-50                    4     0.06
+Trailblazer              4     0.06
+A5                       4     0.06
+Touareg                  4     0.06
+EC8                      4     0.06
+POS24                    4     0.06
+Echo                     4     0.06
+The M                    4     0.06
+XJ                       4     0.06
+Lancer                   4     0.06
+XF                       4     0.06
+GS3                      4     0.06
+Countryman               3     0.05
+Outlander                3     0.05
+The 4                    3     0.05
+Abeka                    3     0.05
+MKZ                      3     0.05
+Wingle                   3     0.05
+Coupe                    3     0.05
+Montero2                 3     0.05
+RC                       3     0.05
+Gran Max                 3     0.05
+CS35                     3     0.05
+Soul                     3     0.05
+Sylvian Bus              3     0.05
+A7                       3     0.05
+Q7                       3     0.05
+Flying Spur              3     0.05
+SRX                      3     0.05
+Jimny                    3     0.05
+Ram                      3     0.05
+Beetle                   3     0.05
+H2                       3     0.05
+Tiguan                   3     0.05
+CRV                      3     0.05
+301                      3     0.05
+ATS                      3     0.05
+Savana                   3     0.05
+Gamble                   3     0.05
+Opirus                   3     0.05
+Fiorino                  3     0.05
+Continental GT           3     0.05
+Pick up                  3     0.05
+Quattroporte             3     0.05
+UX                       3     0.05
+GLE                      3     0.05
+SL                       3     0.05
+ZS                       3     0.05
+LR2                      2     0.03
+Defender                 2     0.03
+Levante                  2     0.03
+Seltos                   2     0.03
+5008                     2     0.03
+Cayman                   2     0.03
+Jetta                    2     0.03
+Corvette                 2     0.03
+Bus County               2     0.03
+Centennial               2     0.03
+Capture                  2     0.03
+A4                       2     0.03
+Prestige Plus            2     0.03
+Tiida                    2     0.03
+V7                       2     0.03
+ALB                      2     0.03
+360                      2     0.03
+Vantage                  2     0.03
+Safrane                  2     0.03
+Osa Bus                  2     0.03
+The 6                    2     0.03
+GLB                      2     0.03
+B50                      2     0.03
+K5                       2     0.03
+ASX                      2     0.03
+Town Car                 2     0.03
+City                     2     0.03
+RX8                      2     0.03
+SRT                      2     0.03
+GS8                      2     0.03
+CS35 Plus                2     0.03
+Z                        2     0.03
+3008                     2     0.03
+911                      2     0.03
+Bentayga                 2     0.03
+Nativa                   2     0.03
+GX                       2     0.03
+CT5                      2     0.03
+F Type                   2     0.03
+Juke                     2     0.03
+Grand Vitara             2     0.03
+Boxer                    2     0.03
+Genesis                  2     0.03
+Veloster                 2     0.03
+Fleetwood                2     0.03
+Liberty                  2     0.03
+Megane                   2     0.03
+XJR                      2     0.03
+i10                      2     0.03
+Discovery                2     0.03
+CT4                      2     0.03
+Montero1                 2     0.03
+GC7                      2     0.03
+Forester                 2     0.03
+Azkarra                  2     0.03
+Bus Urvan                2     0.03
+Van Express              2     0.03
+F3                       2     0.03
+D'max                    2     0.03
+DTS                      2     0.03
+XT5                      2     0.03
+GT                       2     0.03
+F-Pace                   2     0.03
+4Runner                  1     0.02
+G70                      1     0.02
+GLA                      1     0.02
+Sienna LE                1     0.02
+Safari                   1     0.02
+DB9                      1     0.02
+Dzire                    1     0.02
+Cayenne Turbo GTS        1     0.02
+i40                      1     0.02
+Nitro                    1     0.02
+Power                    1     0.02
+Tundra                   1     0.02
+Freestar                 1     0.02
+Dakota                   1     0.02
+Sedona                   1     0.02
+Macan                    1     0.02
+CC                       1     0.02
+Ertiga                   1     0.02
+CX7                      1     0.02
+Sprinter                 1     0.02
+Z370                     1     0.02
+H-2                      1     0.02
+Doblo                    1     0.02
+Superb                   1     0.02
+Eldorado                 1     0.02
+Crown                    1     0.02
+Vitara                   1     0.02
+S7                       1     0.02
+Commander                1     0.02
+Logan                    1     0.02
+Coupe S                  1     0.02
+G330                     1     0.02
+Vanquish                 1     0.02
+HRV                      1     0.02
+Town and Country         1     0.02
+Carens                   1     0.02
+308                      1     0.02
+Cayenne Turbo S          1     0.02
+Palisade                 1     0.02
+Murano                   1     0.02
+Prius                    1     0.02
+Maybach                  1     0.02
+ِACTIS V80               1     0.02
+FH                       1     0.02
+Thunderbird              1     0.02
+CL                       1     0.02
+L300                     1     0.02
+Patriot                  1     0.02
+Gloria                   1     0.02
+Galant                   1     0.02
+Crosstour                1     0.02
+M300                     1     0.02
+Tuscani                  1     0.02
+Avante                   1     0.02
+Super Carry              1     0.02
+Viano                    1     0.02
+2                        1     0.02
+X-Terra                  1     0.02
+Montero                  1     0.02
+QQ                       1     0.02
+Terios                   1     0.02
+HS                       1     0.02
+Linea                    1     0.02
+Trafic                   1     0.02
+MKS                      1     0.02
+Z350                     1     0.02
+Mini Cooper              1     0.02
+Koleos                   1     0.02
+M                        1     0.02
+K4000G                   1     0.02
+Bronco                   1     0.02
+GS4                      1     0.02
+350                      1     0.02
+SX4                      1     0.02
+Cayenne Turbo            1     0.02
+Rexton                   1     0.02
+Camargue                 1     0.02
+C200                     1     0.02
+Transit                  1     0.02
+Suvana                   1     0.02
+Carry                    1     0.02
+SE                       1     0.02
+S6                       1     0.02
+Milan                    1     0.02
+Fuso Canter              1     0.02
+Ghost                    1     0.02
+The 1                    1     0.02
+SLK                      1     0.02
+CT6                      1     0.02
+Daily                    1     0.02
+Arnage                   1     0.02
+Bus                      1     0.02
+Silvia                   1     0.02
+S8                       1     0.02
+Space Star               1     0.02
+Bora                     1     0.02
+H100                     1     0.02
+Veracruz                 1     0.02
+Partner                  1     0.02
+Mini Van                 1     0.02
+Big Truck                1     0.02
+XC90                     1     0.02
+Fabia                    1     0.02
+The LS                   1     0.02
+Celerio                  1     0.02
+Axor                     1     0.02
+Jaguar                   1     0.02
+E350                     1     0.02
+MR-V                     1     0.02
+Behbehani                1     0.02
+LF X60                   1     0.02
+R                        1     0.02
+Nexon                    1     0.02
+T60                      1     0.02
+Atego                    1     0.02
+Golf                     1     0.02
+Grand Voyager            1     0.02
+S5                       1     0.02
+Actros                   1     0.02
+Largest group: Land Cruiser (4.4%).
+
+Origin:
+             count  percent
+Origin                     
+Saudi         4852    73.72
+Other          834    12.67
+Gulf Arabic    814    12.37
+NaN             82     1.25
+Largest group: Saudi (73.7%).
+
+Color:
+               count  percent
+Color                        
+White           2847    43.25
+Black            762    11.58
+Silver           726    11.03
+Grey             582     8.84
+Another Color    447     6.79
+Brown            259     3.93
+Red              230     3.49
+Blue             198     3.01
+Golden           182     2.77
+Bronze           128     1.94
+Navy             127     1.93
+Oily              43     0.65
+Green             30     0.46
+Yellow            12     0.18
+Orange             9     0.14
+Largest group: White (43.3%).
+
+Options:
+           count  percent
+Options                  
+Full        2556    38.83
+Standard    2122    32.24
+Semi Full   1812    27.53
+NaN           92     1.40
+Largest group: Full (38.8%).
+
+Fuel_Type:
+           count  percent
+Fuel_Type                
+Gas         6417    97.49
+Diesel       146     2.22
+Hybrid        19     0.29
+Largest group: Gas (97.5%).
+
+Gear_Type:
+           count  percent
+Gear_Type                
+Automatic   5625    85.46
+Manual       888    13.49
+NaN           69     1.05
+Largest group: Automatic (85.5%).
+
+Condition:
+           count  percent
+Condition                
+Used        6582    100.0
+Largest group: Used (100.0%).
+Constant feature: cannot distinguish cars.
+
+Region:
+                count  percent
+Region                        
+Riyadh           2609    39.64
+Dammam           1128    17.14
+Jeddah            873    13.26
+Qassim            253     3.84
+Al-Medina         243     3.69
+Makkah            195     2.96
+Aseer             192     2.92
+Al-Ahsa           180     2.73
+Taef              117     1.78
+Tabouk            109     1.66
+Khobar             82     1.25
+Jubail             80     1.22
+Jazan              71     1.08
+Abha               71     1.08
+Hail               65     0.99
+Hafar Al-Batin     60     0.91
+Najran             50     0.76
+Al-Baha            39     0.59
+Yanbu              33     0.50
+Al-Jouf            32     0.49
+Arar               29     0.44
+Besha              16     0.24
+Al-Namas           16     0.24
+Wadi Dawasir       14     0.21
+Qurayyat           11     0.17
+Sakaka             10     0.15
+Sabya               4     0.06
+Largest group: Riyadh (39.6%).
+
+Negotiable:
+            count  percent
+Negotiable                
+False        4488    68.19
+True         2094    31.81
+Largest group: False (68.2%).
+
+5. PRICE RELATIONSHIPS
+              Year  Engine_Size  Mileage  Price_num
+Year         1.000       -0.217   -0.293      0.307
+Engine_Size -0.217        1.000    0.115      0.341
+Mileage     -0.293        0.115    1.000     -0.180
+Price_num    0.307        0.341   -0.180      1.000
+Year: Pearson r=0.307; direction: positive. Association is not causation.
+Engine_Size: Pearson r=0.341; direction: positive. Association is not causation.
+Mileage: Pearson r=-0.180; direction: negative. Association is not causation.
+
+Price by Make:
+              count       mean    median
+Make                                    
+Rolls-Royce       2  405000.00  405000.0
+Bentley           7  501785.71  330000.0
+Aston Martin      4  330000.00  295000.0
+Land Rover       62  232491.94  238500.0
+Volvo             2  227500.00  227500.0
+Jaguar           11  134090.91  155000.0
+Maserati          5  235300.00  150000.0
+Mercedes        212  172561.32  149000.0
+Lexus           185  171776.76  145000.0
+Porsche          22  164227.27  135000.0
+Cadillac         34  112308.82  116500.0
+BMW              74  137687.84  110000.0
+Genesis          37   91364.86   93500.0
+Iveco             1   92000.00   92000.0
+Audi             33  122121.21   91000.0
+Jeep             47   79908.96   77000.0
+MINI             10   76100.00   74500.0
+Dodge            68   72530.41   74250.0
+INFINITI         16   78468.75   73500.0
+Lincoln          13   87115.38   71500.0
+Chrysler         43   68151.16   70000.0
+GMC             200   76484.26   65000.0
+Toyota         1016   77660.24   64250.0
+HAVAL             8   69237.50   63950.0
+Chevrolet       342   69535.18   63000.0
+Honda           114   60223.68   62500.0
+GAC               5   64000.00   57000.0
+Isuzu            23   70782.61   55500.0
+Mazda           110   62077.27   55000.0
+Ford            408   58010.56   55000.0
+Fiat             12   57833.33   55000.0
+JAC               1   55000.00   55000.0
+Mitsubishi       80   51173.46   54000.0
+Volkswagen       19   40915.89   49000.0
+Great Wall        2   48098.50   48098.5
+MG               22   46778.32   47000.0
+Tata              1   45000.00   45000.0
+Changan          31   45354.84   43000.0
+Hyundai         582   43758.14   42000.0
+Classic           1   42000.00   42000.0
+Foton             2   41250.00   41250.0
+Kia             216   42216.28   40000.0
+Other             7   96071.43   39000.0
+Geely            20   35475.00   35500.0
+Nissan          293   49889.02   35000.0
+Zhengzhou         1   35000.00   35000.0
+Daihatsu          6   33333.33   31000.0
+Hummer            4   44250.00   30000.0
+BYD               1   28000.00   28000.0
+Suzuki           14   37142.86   28000.0
+Renault          30   25895.47   25500.0
+Lifan             1   25000.00   25000.0
+Peugeot          11   32681.82   25000.0
+FAW               2   22500.00   22500.0
+Subaru            2   21750.00   21750.0
+Mercury          10   16600.00   14500.0
+Chery             1   11000.00   11000.0
+Škoda             2   10500.00   10500.0
+Among groups with at least 10 listings, highest median: Land Rover; lowest: Mercury.
+
+Price by Type:
+                     count       mean    median
+Type                                           
+Bentayga                 2  800000.00  800000.0
+Arnage                   1  772500.00  772500.0
+Camargue                 1  500000.00  500000.0
+GT                       2  459500.00  459500.0
+Vanquish                 1  400000.00  400000.0
+Levante                  2  377500.00  377500.0
+Vantage                  2  370000.00  370000.0
+G                        7  442142.86  330000.0
+GLE                      2  323500.00  323500.0
+LX                      47  277723.40  320000.0
+911                      2  315000.00  315000.0
+Ghost                    1  310000.00  310000.0
+Flying Spur              3  286666.67  310000.0
+SL                       2  272500.00  272500.0
+Continental GT           2  265000.00  265000.0
+GLB                      2  252500.00  252500.0
+FH                       1  245000.00  245000.0
+Range Rover             59  238466.10  245000.0
+Discovery                1  240000.00  240000.0
+S8                       1  229000.00  229000.0
+The M                    3  246666.67  220000.0
+F Type                   2  212500.00  212500.0
+XC90                     1  210000.00  210000.0
+Macan                    1  210000.00  210000.0
+GLC                      6  215333.33  205000.0
+DB9                      1  180000.00  180000.0
+CT5                      2  179000.00  179000.0
+S                       70  185550.00  178500.0
+A                        6  171333.33  176000.0
+F-Pace                   2  170000.00  170000.0
+LS                      16  167562.50  167500.0
+UX                       3  157000.00  165000.0
+NX                       4  159250.00  160500.0
+Escalade                15  133700.00  160000.0
+S5                       1  160000.00  160000.0
+RX                      18  151888.89  159500.0
+GX                       2  157000.00  157000.0
+CT4                      2  157000.00  157000.0
+XJ                       3  143333.33  155000.0
+Cayenne                  7  148571.43  155000.0
+X                       18  160694.44  155000.0
+Gamble                   2  148250.00  148250.0
+Palisade                 1  145000.00  145000.0
+Land Cruiser           154  151369.22  145000.0
+GL                       6  139000.00  142500.0
+C                       48  153083.33  142500.0
+Q5                       5  125800.00  141000.0
+E                       35  150128.57  135000.0
+GS                      10  130400.00  131750.0
+A7                       2  130000.00  130000.0
+Eldorado                 1  130000.00  130000.0
+Z370                     1  129000.00  129000.0
+Wrangler                15  126533.33  129000.0
+CLA                      5  191900.00  126500.0
+Quattroporte             1  125000.00  125000.0
+RC                       3  153000.00  123000.0
+ES                      71  122256.34  122000.0
+Prado                   61  112286.89  120000.0
+The 4                    3  118833.33  120000.0
+XT5                      2  119000.00  119000.0
+G70                      1  116500.00  116500.0
+SRT                      1  115000.00  115000.0
+Cayenne Turbo GTS        1  115000.00  115000.0
+Cayenne S                2  115000.00  115000.0
+MKS                      1  115000.00  115000.0
+Cayman                   2  112500.00  112500.0
+S300                     5   90000.00  112000.0
+Patrol                  47  116154.72  110000.0
+A8                       8  179250.00  109000.0
+The 6                    2  109000.00  109000.0
+IS                      13  119615.38  108000.0
+Camaro                  10   96400.00  108000.0
+Tundra                   1  107000.00  107000.0
+The 7                   29  143789.66  105000.0
+RX8                      2  101500.00  101500.0
+H9                       1  100000.00  100000.0
+MKX                      3  108000.00  100000.0
+G80                     20   99000.00   99000.0
+Panamera                 5  147600.00   99000.0
+Tahoe                  116   94244.25   99000.0
+Sierra                  49   93775.51   98000.0
+FJ                      40   96637.50   98000.0
+H-2                      1   96000.00   96000.0
+Royal                    5   94400.00   95000.0
+Z                        1   95000.00   95000.0
+Land Cruiser Pickup     35   95814.29   95000.0
+Corvette                 1   95000.00   95000.0
+Power                    1   95000.00   95000.0
+Mustang                 23   85871.65   94000.0
+CX5                      6   92083.33   93000.0
+Q                        6   99166.67   92750.0
+Daily                    1   92000.00   92000.0
+Bus County               2   91000.00   91000.0
+K5                       2   91000.00   91000.0
+A6                       6  108250.00   86500.0
+300                      7   73714.29   86000.0
+Silverado               18   91722.22   85000.0
+ATS                      3   93333.33   85000.0
+F150                    14   95868.93   85000.0
+XJR                      1   85000.00   85000.0
+Charger                 43   79122.53   84500.0
+GS8                      2   83500.00   83500.0
+Dyna                     8   73250.00   83500.0
+Platinum                 3   82333.33   82000.0
+Avalon                  34   91046.85   80750.0
+The 5                   13   98230.77   80000.0
+X-Terra                  1   80000.00   80000.0
+Copper                   7   71142.86   80000.0
+Genesis                  2   80000.00   80000.0
+A5                       3   78333.33   80000.0
+HS                       1   80000.00   80000.0
+Furniture               71   81824.01   79000.0
+Prestige                 5   72000.00   78000.0
+Vitara                   1   77500.00   77500.0
+Grand Cherokee          19   76663.16   77000.0
+Azkarra                  1   75000.00   75000.0
+The 3                    5   88000.00   75000.0
+Cores                    3   54333.33   75000.0
+H6                       4   72250.00   74500.0
+QX                       6   88500.00   73500.0
+Yukon                  108   85505.56   73500.0
+Seltos                   2   71500.00   71500.0
+Taurus                 122   66762.36   71500.0
+Ciocca                  12   82500.00   71500.0
+Rav4                    23   66752.17   71000.0
+ASX                      2   71000.00   71000.0
+MKZ                      2   70750.00   70750.0
+G330                     1   70000.00   70000.0
+Challenger               9   75888.89   70000.0
+SRX                      1   70000.00   70000.0
+Prestige Plus            1   70000.00   70000.0
+500                      9   68333.33   70000.0
+A3                       4   78125.00   69750.0
+Land Cruiser 70         14   60633.14   69500.0
+Countryman               3   87666.67   69000.0
+Accord                  71   65246.48   69000.0
+Hilux                  130   69551.72   68500.0
+GLA                      1   68000.00   68000.0
+Impala                  34   66676.47   67750.0
+Bus Urvan                2   67000.00   67000.0
+Kona                     7   59379.43   66500.0
+CLS                      4   80500.00   66500.0
+CX9                     30   81983.33   65500.0
+Sedona                   1   65000.00   65000.0
+Hiace                   23   62043.48   65000.0
+Golf                     1   65000.00   65000.0
+Coupe                    2   65000.00   65000.0
+Caprice                 47   56914.89   65000.0
+XF                       3   65000.00   65000.0
+Koleos                   1   64000.00   64000.0
+Cadenza                 24   65174.62   64000.0
+Explorer                30   61783.33   62500.0
+HRV                      1   62000.00   62000.0
+CS75                     7   57500.00   62000.0
+Maxima                  15   47100.00   61500.0
+Osa Bus                  2   60000.00   60000.0
+Sportage                27   55513.19   60000.0
+Avante                   1   60000.00   60000.0
+CS35 Plus                2   60000.00   60000.0
+Rush                     3   59166.67   59500.0
+Odyssey                 19   62263.16   59000.0
+Tucson                  33   55503.42   58500.0
+X7                       3   54833.33   58500.0
+Innova                  49   55948.98   58000.0
+Pajero                  55   58400.00   58000.0
+H2                       3   54966.67   57000.0
+Fleetwood                2   56500.00   56500.0
+CX3                      8   56937.50   56500.0
+Creta                    6   55666.67   56250.0
+RX5                      5   37827.00   56000.0
+5008                     2   56000.00   56000.0
+Azera                   32   54817.34   55750.0
+Boxer                    2   55500.00   55500.0
+C300                    28   64125.00   55250.0
+Navigator                4   65000.00   55000.0
+Expedition              91   63566.89   55000.0
+Senta fe                39   55831.62   55000.0
+Echo Sport               7   48000.00   55000.0
+6                       50   55460.00   55000.0
+VTC                     10   71600.00   55000.0
+CC                       1   55000.00   55000.0
+D-MAX                   17   64882.35   55000.0
+SE                       1   55000.00   55000.0
+Behbehani                1   55000.00   55000.0
+Prius                    1   54900.00   54900.0
+Beetle                   2   54500.00   54500.0
+Jetta                    1   54000.00   54000.0
+KICKS                    3   54666.67   54000.0
+Sonata                 126   49170.50   54000.0
+H1                      28   49194.96   53000.0
+Camry                  169   50979.78   53000.0
+ZS                       2   53000.00   53000.0
+LR2                      2   52500.00   52500.0
+Emgrand                  4   50750.00   51500.0
+Coaster                  6   67916.67   50750.0
+X-Trail                 12   48122.75   50500.0
+CRV                      3   48333.33   50000.0
+Touareg                  3   43666.67   50000.0
+Toyota 86                3   45666.67   50000.0
+GS3                      3   51000.00   50000.0
+Z350                     1   50000.00   50000.0
+Cayenne Turbo            1   50000.00   50000.0
+Carnival                18   47638.17   48000.0
+Flex                    16   45187.50   48000.0
+Sorento                 14   45071.43   47500.0
+i40                      1   47000.00   47000.0
+Elantra                125   41658.99   45500.0
+Altima                  24   45020.83   45500.0
+Civic                    9   48833.33   45000.0
+Acadia                   8   42750.00   45000.0
+CT-S                     5   60400.00   45000.0
+A4                       1   45000.00   45000.0
+Ranger                   3   43333.33   45000.0
+Bus                      1   45000.00   45000.0
+Viano                    1   45000.00   45000.0
+3                       14   44178.57   45000.0
+POS24                    1   45000.00   45000.0
+Corolla                106   39784.65   44500.0
+Aurion                   2   44250.00   44250.0
+Optima                  36   41539.81   44000.0
+Edge                    22   47227.27   44000.0
+CS35                     3   45000.00   44000.0
+Veloster                 2   43500.00   43500.0
+Savana                   2   43250.00   43250.0
+Navara                  11   44045.45   43000.0
+Suvana                   1   43000.00   43000.0
+Eado                    12   45958.33   42750.0
+Van                      2   42500.00   42500.0
+Capture                  1   42000.00   42000.0
+C200                     1   42000.00   42000.0
+Traverse                11   50454.55   42000.0
+Sylvian Bus              3   54333.33   42000.0
+Mini Cooper              1   42000.00   42000.0
+Van Express              1   42000.00   42000.0
+Durango                 12   61610.00   42000.0
+Terrain                  6   41666.67   41500.0
+SEL                      6   48083.33   41500.0
+5                        6   33831.33   41000.0
+Ram                      3   30826.33   40000.0
+Pilot                    5   49000.00   40000.0
+Tuscani                  1   40000.00   40000.0
+Mini Van                 1   39500.00   39500.0
+Fusion                  16   36781.25   39000.0
+Compass                  4   41874.75   38749.5
+Crosstour                1   38000.00   38000.0
+Q7                       2   38000.00   38000.0
+Sentra                  20   33531.95   36250.0
+Outlander                2   36000.00   36000.0
+Other                   19   82394.74   36000.0
+Passat                   8   36675.25   35500.0
+Suburban                54   64851.85   35500.0
+Datsun                  38   35684.21   35000.0
+Grand Vitara             1   35000.00   35000.0
+FX                       3   39833.33   35000.0
+Delta                    3   39000.00   35000.0
+R                        1   35000.00   35000.0
+City                     2   34500.00   34500.0
+Mohave                   2   34500.00   34500.0
+L200                     4   39750.00   34000.0
+Space Star               1   34000.00   34000.0
+Dzire                    1   33000.00   33000.0
+Carens                   1   33000.00   33000.0
+Avanza                   4   34750.00   32500.0
+Pick up                  2   32500.00   32500.0
+ML                       6   51500.00   32000.0
+Carenz                   3   28000.00   32000.0
+Accent                 169   31195.66   32000.0
+Yaris                   66   31027.27   32000.0
+Soul                     1   31500.00   31500.0
+360                      2   31250.00   31250.0
+Juke                     2   30500.00   30500.0
+Previa                   6   36000.00   30000.0
+Armada                   6   32833.33   30000.0
+Cerato                  35   31050.00   30000.0
+APV                      4   28875.00   28750.0
+Dokker                   6   27666.67   28500.0
+Patriot                  1   28500.00   28500.0
+F3                       1   28000.00   28000.0
+Colorado                 3   26333.33   28000.0
+The LS                   1   28000.00   28000.0
+Trailblazer              3   25500.00   28000.0
+Seven                    7   28142.86   28000.0
+Gran Max                 3   27666.67   28000.0
+Gloria                   1   27500.00   27500.0
+Lancer                   2   27500.00   27500.0
+Vego                     5   24699.80   27499.0
+Milan                    1   27000.00   27000.0
+Fiorino                  2   27000.00   27000.0
+Kaptiva                  1   27000.00   27000.0
+Malibu                  25   32388.00   27000.0
+Sunny                   71   25388.73   26800.0
+Duster                   8   26453.50   26750.0
+Rio                     38   27618.42   26500.0
+Attrage                  8   25359.62   25750.0
+Spark                    6   24833.33   25500.0
+Victoria                28   26785.71   25500.0
+Doblo                    1   25000.00   25000.0
+Symbol                   3   22333.33   25000.0
+K4000G                   1   25000.00   25000.0
+CX7                      1   25000.00   25000.0
+Coupe S                  1   25000.00   25000.0
+LF X60                   1   25000.00   25000.0
+Liberty                  1   25000.00   25000.0
+Partner                  1   25000.00   25000.0
+3008                     2   25000.00   25000.0
+Cruze                    8   24000.00   24500.0
+Tiguan                   3   23333.33   24000.0
+Avalanche                1   23000.00   23000.0
+L300                     1   23000.00   23000.0
+B50                      2   22500.00   22500.0
+Fluence                  7   21857.14   22000.0
+H3                       3   27000.00   22000.0
+Safari                   1   22000.00   22000.0
+Ertiga                   1   22000.00   22000.0
+Forester                 2   21750.00   21750.0
+Megane                   2   21618.00   21618.0
+Focus                    3   19666.67   21000.0
+Safrane                  1   20000.00   20000.0
+Pathfinder              20   25200.00   19500.0
+BT-50                    3   21666.67   19000.0
+Grand Marquis            6   16666.67   19000.0
+Picanto                  6   18333.33   18500.0
+Blazer                   7   26785.71   18000.0
+Marquis                 22   18272.73   18000.0
+MR-V                     1   17500.00   17500.0
+Veracruz                 1   17000.00   17000.0
+Nativa                   1   17000.00   17000.0
+EC8                      4   16375.00   16000.0
+Jimny                    3   68333.33   16000.0
+301                      3   16500.00   16000.0
+Cherokee                 7   25731.71   16000.0
+Nitro                    1   15000.00   15000.0
+Celerio                  1   15000.00   15000.0
+Montero2                 1   15000.00   15000.0
+Superb                   1   15000.00   15000.0
+GC7                      1   15000.00   15000.0
+Opirus                   2   15000.00   15000.0
+Town Car                 1   14000.00   14000.0
+2                        1   14000.00   14000.0
+EC7                      5   18400.00   14000.0
+Abeka                    1   14000.00   14000.0
+Envoy                    3   11250.00   13500.0
+Lumina                   3   11000.00   12500.0
+Town and Country         1   12000.00   12000.0
+Montero1                 2   12000.00   12000.0
+Galant                   1   12000.00   12000.0
+308                      1   12000.00   12000.0
+Aveo                     8   13687.50   12000.0
+QQ                       1   11000.00   11000.0
+Cressida                 6   10833.33   10500.0
+Logan                    1   10000.00   10000.0
+M                        1   10000.00   10000.0
+SX4                      1   10000.00   10000.0
+i10                      2    9500.00    9500.0
+Murano                   1    9500.00    9500.0
+DTS                      1    8000.00    8000.0
+Optra                    4    7375.00    7750.0
+D'max                    1    7000.00    7000.0
+Fabia                    1    6000.00    6000.0
+Wingle                   1    1197.00    1197.0
+Among groups with at least 10 listings, highest median: LX; lowest: Marquis.
+
+Price by Origin:
+             count       mean   median
+Origin                                
+Gulf Arabic    579  111211.40  87000.0
+Other          525   84329.92  65000.0
+Saudi         3364   71543.05  54000.0
+Missing         20   61963.50  46250.0
+Among groups with at least 10 listings, highest median: Gulf Arabic; lowest: Missing.
+
+Price by Color:
+               count       mean   median
+Color                                   
+Bronze            83   88707.23  72000.0
+Black            538  103112.04  68250.0
+Another Color    300   80409.77  60000.0
+Brown            170   67636.90  60000.0
+Grey             438   84340.79  59250.0
+Navy             101   81983.23  58500.0
+Red              156   69888.14  58250.0
+White           1874   77740.32  58000.0
+Yellow             6   87083.33  56000.0
+Blue             144   69652.78  51250.0
+Golden            95   69286.32  50000.0
+Silver           525   58463.16  48000.0
+Orange             8   44769.50  39000.0
+Oily              29   51982.76  18000.0
+Green             21   29214.29  14000.0
+Among groups with at least 10 listings, highest median: Bronze; lowest: Green.
+
+Price by Options:
+           count       mean   median
+Options                             
+Full        1680  108353.32  80000.0
+Semi Full   1196   66594.30  55000.0
+Missing       34  139615.47  52500.0
+Standard    1578   53325.34  45000.0
+Among groups with at least 10 listings, highest median: Full; lowest: Standard.
+
+Price by Fuel_Type:
+           count       mean    median
+Fuel_Type                            
+Hybrid        10  141560.00  135000.0
+Diesel        91   96210.96   68500.0
+Gas         4387   77593.77   57000.0
+Among groups with at least 10 listings, highest median: Hybrid; lowest: Gas.
+
+Price by Gear_Type:
+           count      mean   median
+Gear_Type                          
+Automatic   3973  81414.76  58600.0
+Missing       19  63514.21  50000.0
+Manual       496  52232.00  45000.0
+Among groups with at least 10 listings, highest median: Automatic; lowest: Manual.
+
+Price by Condition:
+           count      mean   median
+Condition                          
+Used        4488  78113.79  58000.0
+Not enough comparable groups with known positive prices.
+
+Price by Region:
+                count      mean    median
+Region                                   
+Sakaka              3  90000.00  100000.0
+Dammam            927  94235.92   69000.0
+Besha               4  61750.00   64500.0
+Qassim            125  72658.72   60000.0
+Riyadh           1847  81033.83   60000.0
+Aseer             105  62555.59   55000.0
+Al-Baha            20  60750.00   55000.0
+Jeddah            642  75460.48   55000.0
+Al-Ahsa           121  65857.75   54000.0
+Wadi Dawasir        4  68500.00   52500.0
+Khobar             54  76337.04   52500.0
+Qurayyat            4  50750.00   51500.0
+Abha               32  53828.44   45000.0
+Al-Medina         136  56449.68   45000.0
+Hafar Al-Batin     25  52214.28   45000.0
+Jazan              44  60929.84   45000.0
+Hail               26  44515.54   44000.0
+Al-Namas           11  45090.91   42000.0
+Jubail             52  43908.06   40000.0
+Makkah            117  64781.54   40000.0
+Taef               59  61894.75   38000.0
+Tabouk             62  47898.31   35500.0
+Arar               11  68609.09   35500.0
+Yanbu              20  45450.00   33500.0
+Al-Jouf            16  58239.00   32500.0
+Najran             19  51642.53   30000.0
+Sabya               2  26000.00   26000.0
+Among groups with at least 10 listings, highest median: Dammam; lowest: Najran.
+
+Price by Negotiable:
+            count      mean   median
+Negotiable                          
+False        4488  78113.79  58000.0
+Not enough comparable groups with known positive prices.
+
+6. CATEGORICAL TARGET ANALYSIS
+
+Target: Make
+Type           0.7241
+Engine_Size    0.1491
+Price_num      0.0820
+Color          0.0721
+Gear_Type      0.0661
+Year           0.0599
+Options        0.0481
+Region         0.0420
+Mileage        0.0379
+Origin         0.0375
+Fuel_Type      0.0281
+Negotiable     0.0071
+Condition      0.0000
+Strongest exploratory association: Type
+
+Target: Type
+Make           0.7241
+Engine_Size    0.2957
+Price_num      0.1711
+Year           0.1419
+Color          0.1380
+Region         0.1096
+Gear_Type      0.0972
+Mileage        0.0955
+Options        0.0855
+Origin         0.0570
+Fuel_Type      0.0284
+Negotiable     0.0221
+Condition      0.0000
+Strongest exploratory association: Make
+
+Target: Origin
+Type           0.0531
+Make           0.0365
+Options        0.0206
+Price_num      0.0187
+Year           0.0155
+Engine_Size    0.0117
+Region         0.0095
+Color          0.0082
+Fuel_Type      0.0059
+Mileage        0.0049
+Negotiable     0.0018
+Gear_Type      0.0016
+Condition      0.0000
+Strongest exploratory association: Type
+
+Target: Color
+Type           0.1380
+Make           0.0721
+Gear_Type      0.0286
+Engine_Size    0.0231
+Year           0.0191
+Region         0.0173
+Price_num      0.0159
+Origin         0.0094
+Mileage        0.0079
+Options        0.0078
+Fuel_Type      0.0065
+Negotiable     0.0039
+Condition      0.0000
+Strongest exploratory association: Type
+
+Target: Options
+Type           0.0825
+Make           0.0476
+Engine_Size    0.0380
+Price_num      0.0358
+Origin         0.0215
+Year           0.0095
+Region         0.0074
+Color          0.0072
+Mileage        0.0048
+Negotiable     0.0044
+Gear_Type      0.0043
+Fuel_Type      0.0006
+Condition      0.0000
+Strongest exploratory association: Type
+
+Target: Fuel_Type
+Gear_Type      0.0442
+Type           0.0284
+Make           0.0281
+Region         0.0082
+Color          0.0065
+Origin         0.0062
+Engine_Size    0.0043
+Year           0.0034
+Price_num      0.0034
+Mileage        0.0030
+Options        0.0012
+Negotiable     0.0009
+Condition      0.0000
+Strongest exploratory association: Gear_Type
+
+Target: Gear_Type
+Type           0.0942
+Make           0.0659
+Fuel_Type      0.0481
+Engine_Size    0.0283
+Color          0.0281
+Year           0.0191
+Price_num      0.0141
+Negotiable     0.0111
+Mileage        0.0106
+Region         0.0101
+Options        0.0036
+Origin         0.0013
+Condition      0.0000
+Strongest exploratory association: Type
+Condition: constant target; no classification distinction possible.
+
+Target: Region
+Type           0.1096
+Make           0.0420
+Price_num      0.0290
+Year           0.0220
+Mileage        0.0213
+Engine_Size    0.0212
+Negotiable     0.0199
+Color          0.0173
+Gear_Type      0.0125
+Origin         0.0118
+Options        0.0093
+Fuel_Type      0.0082
+Condition      0.0000
+Strongest exploratory association: Type
+
+Target: Negotiable
+Price_num      0.4436
+Type           0.0221
+Region         0.0199
+Year           0.0177
+Gear_Type      0.0173
+Engine_Size    0.0164
+Mileage        0.0159
+Origin         0.0088
+Options        0.0075
+Make           0.0071
+Color          0.0039
+Fuel_Type      0.0009
+Condition      0.0000
+Strongest exploratory association: Price_num
+Caution: high-cardinality variables can inflate association scores.
+Price availability directly reveals Negotiable; do not use it to predict Negotiable.
+Link is excluded as an identifier. Condition is constant and can be excluded from modeling.
+No missing values were imputed and no encoders/scalers were fitted to test data.
+Outputs saved to: /mnt/data/task1_outputs
