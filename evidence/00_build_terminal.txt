@@ -1,0 +1,13 @@
+Docker build evidence (terminal text supplied by student, 12 Dec 2026)
+Command: docker build -t ai305-cars .
+[+] Building 61.2s (12/12) FINISHED docker:desktop-linux
+[1/6] FROM docker.io/library/python:3.13-slim
+[2/6] WORKDIR /app
+[3/6] COPY requirements.txt .
+[4/6] RUN pip install --no-cache-dir -r requirements.txt
+[5/6] COPY app.py .
+[6/6] COPY models/ models/
+exporting to image
+naming to docker.io/library/ai305-cars:latest
+unpacking to docker.io/library/ai305-cars:latest
+Note: excerpt transcribed from the supplied build output; no separate build screenshot was provided.

@@ -1,0 +1,21 @@
+{
+  "target": "Gear_Type",
+  "model": "SVM",
+  "features": [
+    "Year",
+    "Engine_Size",
+    "Mileage",
+    "Make",
+    "Type",
+    "Origin",
+    "Color",
+    "Options",
+    "Fuel_Type",
+    "Region"
+  ],
+  "classes": [
+    "Automatic",
+    "Manual"
+  ],
+  "cv_f1_macro": 0.8871996455411426
+}
