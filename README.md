@@ -82,12 +82,6 @@ python Task3_Classification.py
 
 The original models were saved using scikit-learn 1.9.1. Results may vary with dependency versions.
 
-## Documentation
-
-- [Final report](docs/AI305_Final_Report.pdf)
-- [Final presentation](docs/AI305_Final_Presentation.pdf)
-- [Deployment instructions](Task4_Deployment/README.md)
-- [Team contributions](TEAM_CONTRIBUTIONS.md)
 
 ## Contributors
 
